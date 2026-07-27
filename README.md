@@ -226,7 +226,6 @@ Gunakan akun yang tersedia pada database. Berikut adalah kredensial bawaan (hasi
 |------|-------|----------|
 | Admin | admin@dinas.go.id | password |
 | Kepala Dinas | kepala@dinas.go.id | password |
-| Mahasiswa | mhs2025_1@dinas.go.id (hingga 25) | password |
 
 ---
 
