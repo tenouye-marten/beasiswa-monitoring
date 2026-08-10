@@ -260,7 +260,7 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                                            {{ $item->kategori->nama }}
+                                            {{ $item->kategori?->nama ?? '-' }}
                                         </span>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-right font-bold text-slate-900 font-mono">

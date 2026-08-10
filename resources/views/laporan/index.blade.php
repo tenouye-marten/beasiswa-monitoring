@@ -236,7 +236,7 @@
                                     </td>
                                     <td class="py-4 px-4">
                                         <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                                            {{ $item->kategori->nama }}
+                                            {{ $item->kategori?->nama ?? '-' }}
                                         </span>
                                         @if($item->judul)
                                             <p class="text-slate-500 text-[11px] mt-1 line-clamp-1" title="{{ $item->judul }}">

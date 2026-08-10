@@ -259,18 +259,9 @@
                                                 default => 'bg-rose-50 text-rose-700 border-rose-200',
                                             };
                                         @endphp
-                                        <div class="flex flex-col items-center gap-1">
-                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ $badgeWsm }}">
-                                                Skor: {{ $item->persentase_kelayakan }}%
-                                            </span>
-                                            @if($item->rekomendasi_admin)
-                                                <span class="text-[10px] font-bold {{ $item->rekomendasi_admin == 'Direkomendasikan' ? 'text-emerald-600' : 'text-rose-600' }}">
-                                                    {{ $item->rekomendasi_admin }}
-                                                </span>
-                                            @else
-                                                <span class="text-[10px] text-slate-400 italic">Belum Diputuskan</span>
-                                            @endif
-                                        </div>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ $badgeWsm }}">
+                                            Skor: {{ $item->persentase_kelayakan }}%
+                                        </span>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-center">
                                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold {{ $item->status == 'Aktif' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200' }}">

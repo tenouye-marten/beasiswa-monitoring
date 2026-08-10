@@ -1,4 +1,4 @@
-@props(['mahasiswa', 'title' => '📊 Penilaian & Rekomendasi Kelayakan (Weighted Sum Method)'])
+@props(['mahasiswa', 'title' => '📊 Penilaian & Rekomendasi'])
 
 <div {{ $attributes->merge(['class' => 'bg-white rounded-xl border shadow-sm']) }}>
     <div class="border-b px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -24,9 +24,9 @@
             <p class="text-xs text-gray-600 mt-1">IPK: {{ $mahasiswa->ipk ?? 'Belum diisi' }}</p>
         </div>
         <div class="p-4 rounded-xl border bg-gray-50">
-            <p class="text-xs text-gray-500 font-semibold">2. Kehadiran & Aktivitas (10%)</p>
-            <p class="text-lg font-bold text-gray-900 mt-1">Skor {{ $mahasiswa->skor_kehadiran }} <span class="text-xs font-normal text-gray-500">/ 5</span></p>
-            <p class="text-xs text-gray-600 mt-1">{{ $mahasiswa->persentase_kehadiran ? $mahasiswa->persentase_kehadiran.'%' : 'Belum diisi' }}</p>
+            <p class="text-xs text-gray-500 font-semibold">2. Prestasi Siswa & Aktivitas (10%)</p>
+            <p class="text-lg font-bold text-gray-900 mt-1">Skor {{ $mahasiswa->skor_prestasi }} <span class="text-xs font-normal text-gray-500">/ 5</span></p>
+            <p class="text-xs text-gray-600 mt-1">{{ $mahasiswa->persentase_prestasi ? $mahasiswa->persentase_prestasi : 'Belum diisi' }}</p>
         </div>
         <div class="p-4 rounded-xl border bg-gray-50">
             <p class="text-xs text-gray-500 font-semibold">3. Pemanfaatan Dana (40%)</p>

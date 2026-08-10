@@ -204,7 +204,7 @@
                                         <td class="px-6 py-4">
                                             <p class="font-semibold text-slate-900 leading-tight">{{ Str::limit($item->judul, 45) }}</p>
                                             <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 mt-1">
-                                                {{ $item->kategori->nama }}
+                                                {{ $item->kategori?->nama ?? '-' }}
                                             </span>
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-right font-bold text-slate-900 font-mono">

@@ -46,7 +46,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div class="bg-gray-50/50 p-4 rounded-xl border border-gray-100">
                             <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Kategori Penggunaan</p>
-                            <p class="mt-1 font-bold text-gray-900">{{ $penggunaanBeasiswa->kategori->nama }}</p>
+                            <p class="mt-1 font-bold text-gray-900">{{ $penggunaanBeasiswa->kategori?->nama ?? '-' }}</p>
                         </div>
 
                         <div class="bg-gray-50/50 p-4 rounded-xl border border-gray-100">

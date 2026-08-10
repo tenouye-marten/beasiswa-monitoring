@@ -30,7 +30,7 @@ class StorePenggunaanBeasiswaRequest extends FormRequest
             */
 
             'kategori_penggunaan_id' => [
-                'required',
+                'nullable',
                 'exists:kategori_penggunaans,id',
             ],
 

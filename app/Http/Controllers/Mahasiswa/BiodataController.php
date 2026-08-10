@@ -28,7 +28,7 @@ class BiodataController extends Controller
 
         $request->validate([
             'ipk' => ['required', 'numeric', 'between:0,4.00'],
-            'persentase_kehadiran' => ['required', 'numeric', 'between:0,100'],
+            'persentase_prestasi' => ['required', 'numeric', 'between:0,100'],
             'file_krs' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
             'file_surat_aktif' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
             'file_ktp' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
@@ -39,15 +39,15 @@ class BiodataController extends Controller
         ], [
             'ipk.required' => 'Nilai IPK wajib diisi.',
             'ipk.between' => 'IPK harus di rentang 0.00 - 4.00.',
-            'persentase_kehadiran.required' => 'Persentase kehadiran wajib diisi.',
-            'persentase_kehadiran.between' => 'Kehadiran harus di rentang 0 - 100%.',
+            'persentase_prestasi.required' => 'Nilai Prestasi Siswa wajib diisi.',
+            'persentase_prestasi.between' => 'Nilai Prestasi Siswa harus di rentang 0 - 100.',
             '*.mimes' => 'Format file harus berupa PDF, JPG, JPEG, atau PNG.',
             '*.max' => 'Ukuran file maksimal 5 MB.',
         ]);
 
         $data = [
             'ipk' => $request->ipk,
-            'persentase_kehadiran' => $request->persentase_kehadiran,
+            'persentase_prestasi' => $request->persentase_prestasi,
         ];
 
         // Daftar 7 dokumen

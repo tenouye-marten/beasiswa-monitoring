@@ -24,7 +24,7 @@ class Mahasiswa extends Model
         'nominal_beasiswa',
         'status',
         'ipk',
-        'persentase_kehadiran',
+        'persentase_prestasi',
         'file_krs',
         'file_surat_aktif',
         'file_ktp',
@@ -72,16 +72,16 @@ class Mahasiswa extends Model
     }
 
     /**
-     * Kriteria 2: Kehadiran & Aktivitas Kuliah (Bobot 10%)
+     * Kriteria 2: Prestasi & Aktivitas Siswa (Bobot 10%)
      */
-    public function getSkorKehadiranAttribute(): int
+    public function getSkorPrestasiAttribute(): int
     {
-        $kehadiran = (float) $this->persentase_kehadiran;
+        $prestasi = (float) $this->persentase_prestasi;
 
-        if ($kehadiran >= 95) return 5;
-        if ($kehadiran >= 85) return 4;
-        if ($kehadiran >= 75) return 3;
-        if ($kehadiran >= 65) return 2;
+        if ($prestasi >= 95) return 5;
+        if ($prestasi >= 85) return 4;
+        if ($prestasi >= 75) return 3;
+        if ($prestasi >= 65) return 2;
         return 1;
     }
 
@@ -137,11 +137,11 @@ class Mahasiswa extends Model
     public function getWsmScoreAttribute(): float
     {
         $skorAkademik = $this->skor_akademik;
-        $skorKehadiran = $this->skor_kehadiran;
+        $skorPrestasi = $this->skor_prestasi;
         $skorPemanfaatan = $this->skor_pemanfaatan;
         $skorAdministrasi = $this->skor_administrasi;
 
-        return (0.40 * $skorAkademik) + (0.10 * $skorKehadiran) + (0.40 * $skorPemanfaatan) + (0.10 * $skorAdministrasi);
+        return (0.40 * $skorAkademik) + (0.10 * $skorPrestasi) + (0.40 * $skorPemanfaatan) + (0.10 * $skorAdministrasi);
     }
 
     /**
@@ -170,7 +170,7 @@ class Mahasiswa extends Model
     public function isProfileComplete(): bool
     {
         return !is_null($this->ipk)
-            && !is_null($this->persentase_kehadiran)
+            && !is_null($this->persentase_prestasi)
             && $this->jumlah_dokumen_terunggah === 7;
     }
 

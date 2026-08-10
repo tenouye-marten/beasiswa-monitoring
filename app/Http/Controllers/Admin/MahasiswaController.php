@@ -396,7 +396,7 @@ public function riwayatImport()
             
             // Reset data akademik & berkas semester berjalan agar mahasiswa wajib mengunggah ulang untuk tahap baru
             $updateData['ipk'] = null;
-            $updateData['persentase_kehadiran'] = null;
+            $updateData['persentase_prestasi'] = null;
             $updateData['file_krs'] = null;
             $updateData['file_khs'] = null;
             $updateData['file_surat_aktif'] = null;

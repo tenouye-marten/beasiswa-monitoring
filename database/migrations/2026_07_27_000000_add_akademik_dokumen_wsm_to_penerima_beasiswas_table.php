@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('penerima_beasiswas', function (Blueprint $table) {
-            // Data Akademik & Kehadiran
+            // Data Akademik & Prestasi
             $table->decimal('ipk', 3, 2)->nullable()->after('semester');
-            $table->decimal('persentase_kehadiran', 5, 2)->nullable()->after('ipk');
+            $table->decimal('persentase_prestasi', 5, 2)->nullable()->after('ipk');
 
             // Unggah 7 Dokumen Persyaratan
-            $table->string('file_krs')->nullable()->after('persentase_kehadiran');
+            $table->string('file_krs')->nullable()->after('persentase_prestasi');
             $table->string('file_surat_aktif')->nullable()->after('file_krs');
             $table->string('file_ktp')->nullable()->after('file_surat_aktif');
             $table->string('file_ktm')->nullable()->after('file_ktp');
@@ -35,7 +35,7 @@ return new class extends Migration
         Schema::table('penerima_beasiswas', function (Blueprint $table) {
             $table->dropColumn([
                 'ipk',
-                'persentase_kehadiran',
+                'persentase_prestasi',
                 'file_krs',
                 'file_surat_aktif',
                 'file_ktp',

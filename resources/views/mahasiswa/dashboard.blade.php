@@ -67,14 +67,14 @@
                                     Peringatan: Data Akademik & Dokumen Belum Lengkap!
                                 </h3>
                                 <p class="text-xs text-amber-800 mt-1 max-w-2xl leading-relaxed">
-                                    Anda diwajibkan melengkapi nilai IPK, persentase kehadiran, dan 7 dokumen wajib agar evaluasi kelayakan beasiswa (Weighted Sum Method) dapat diproses oleh sistem.
+                                    Anda diwajibkan melengkapi nilai IPK, nilai prestasi siswa, dan 7 dokumen wajib agar evaluasi kelayakan beasiswa dapat diproses oleh sistem.
                                 </p>
                                 <div class="flex items-center gap-4 mt-3 text-xs text-amber-900 flex-wrap font-medium">
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100/70 rounded-lg">
                                         {{ is_null($mahasiswa->ipk) ? '❌' : '✅' }} IPK: {{ $mahasiswa->ipk ?? 'Belum diisi' }}
                                     </span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100/70 rounded-lg">
-                                        {{ is_null($mahasiswa->persentase_kehadiran) ? '❌' : '✅' }} Kehadiran: {{ $mahasiswa->persentase_kehadiran ? $mahasiswa->persentase_kehadiran.'%' : 'Belum diisi' }}
+                                        {{ is_null($mahasiswa->persentase_prestasi) ? '❌' : '✅' }} Prestasi: {{ $mahasiswa->persentase_prestasi ? $mahasiswa->persentase_prestasi : 'Belum diisi' }}
                                     </span>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100/70 rounded-lg">
                                         {{ $mahasiswa->jumlah_dokumen_terunggah === 7 ? '✅' : '❌' }} Berkas: {{ $mahasiswa->jumlah_dokumen_terunggah }}/7 Terunggah
@@ -200,10 +200,10 @@
                     <div>
                         <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
-                            Status Kelayakan Beasiswa (Weighted Sum Method)
+                            Penilaian & Rekomendasi
                         </h3>
                         <p class="text-xs text-slate-500 mt-0.5">
-                            Evaluasi kelayakan berdasarkan Indikator Akademik (40%), Kehadiran (10%), Pemanfaatan Dana (40%), dan Administrasi (10%).
+                            Evaluasi kelayakan berdasarkan Indikator Akademik (40%), Prestasi Siswa (10%), Pemanfaatan Dana (40%), dan Administrasi (10%).
                         </p>
                     </div>
 
@@ -232,10 +232,10 @@
                     </div>
 
                     <div class="p-4 rounded-xl border border-slate-200/80 bg-slate-50/50">
-                        <p class="text-xs text-slate-500 font-semibold">2. Kehadiran & Aktivitas (10%)</p>
+                        <p class="text-xs text-slate-500 font-semibold">2. Prestasi Siswa & Aktivitas (10%)</p>
                         <div class="flex items-baseline justify-between mt-2">
-                            <h4 class="text-xl font-bold text-slate-900">Skor {{ $mahasiswa->skor_kehadiran }} <span class="text-xs font-normal text-slate-400">/ 5</span></h4>
-                            <span class="text-xs font-medium text-slate-600">{{ $mahasiswa->persentase_kehadiran ? $mahasiswa->persentase_kehadiran.'%' : '-' }}</span>
+                            <h4 class="text-xl font-bold text-slate-900">Skor {{ $mahasiswa->skor_prestasi }} <span class="text-xs font-normal text-slate-400">/ 5</span></h4>
+                            <span class="text-xs font-medium text-slate-600">{{ $mahasiswa->persentase_prestasi ? $mahasiswa->persentase_prestasi : '-' }}</span>
                         </div>
                     </div>
 
@@ -321,7 +321,7 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                                            {{ $item->kategori->nama }}
+                                            {{ $item->kategori?->nama ?? '-' }}
                                         </span>
                                     </td>
                                     <td class="px-6 py-4 text-right font-bold text-emerald-600 font-mono">

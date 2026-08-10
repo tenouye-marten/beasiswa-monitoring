@@ -32,8 +32,9 @@ return new class extends Migration
             */
 
             $table->foreignId('kategori_penggunaan_id')
+                ->nullable()
                 ->constrained('kategori_penggunaans')
-                ->cascadeOnDelete();
+                ->nullOnDelete();
 
             /*
             |--------------------------------------------------------------------------

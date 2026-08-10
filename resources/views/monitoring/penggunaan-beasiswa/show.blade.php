@@ -93,7 +93,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-200/80">
                                 <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Kategori Penggunaan</p>
-                                <p class="mt-1 font-bold text-slate-900 text-sm">{{ $penggunaanBeasiswa->kategori->nama }}</p>
+                                <p class="mt-1 font-bold text-slate-900 text-sm">{{ $penggunaanBeasiswa->kategori?->nama ?? '-' }}</p>
                             </div>
                             <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-200/80">
                                 <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Tanggal Transaksi</p>
@@ -144,7 +144,7 @@
                         <div class="flex justify-between py-1.5 border-b border-slate-100">
                             <span class="text-slate-500">Kategori:</span>
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
-                                {{ $penggunaanBeasiswa->kategori->nama }}
+                                {{ $penggunaanBeasiswa->kategori?->nama ?? '-' }}
                             </span>
                         </div>
                         <div class="flex justify-between py-1.5 border-b border-slate-100">

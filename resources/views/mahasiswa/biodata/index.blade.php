@@ -9,7 +9,7 @@
                     Biodata & Dokumen Persyaratan
                 </h2>
                 <p class="mt-1 text-sm text-slate-500">
-                    Lengkapi data akademik, persentase kehadiran, dan unggah 7 dokumen wajib untuk penilaian kelayakan beasiswa (Weighted Sum Method).
+                    Lengkapi data akademik, nilai prestasi siswa, dan unggah 7 dokumen wajib untuk penilaian kelayakan beasiswa.
                 </p>
             </div>
 
@@ -25,11 +25,11 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
             @if(session('success'))
-                <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800 text-sm font-medium flex items-center gap-3">
+                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2">
                     <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                     </svg>
-                    <span>{{ session('success') }}</span>
+                    {{ session('success') }}
                 </div>
             @endif
 
@@ -47,14 +47,14 @@
             <form method="POST" action="{{ route('mahasiswa.biodata.update') }}" enctype="multipart/form-data" class="space-y-6">
                 @csrf
 
-                {{-- Card 1: Informasi Akademik & Kehadiran --}}
+                {{-- Card 1: Informasi Akademik & Prestasi Siswa --}}
                 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div class="border-b border-slate-100 bg-slate-50/50 px-6 py-4">
                         <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
-                            Data Akademik & Kehadiran Semester Ini
+                            Data Akademik & Prestasi Siswa
                         </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Input nilai IPK kumulatif dan persentase kehadiran kegiatan perkuliahan Anda.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Input nilai IPK kumulatif dan nilai prestasi siswa Anda.</p>
                     </div>
                     <div class="p-6">
                         <div class="grid md:grid-cols-2 gap-6">
@@ -73,17 +73,17 @@
                             </div>
 
                             <div class="bg-slate-50/50 p-5 rounded-xl border border-slate-200/80 space-y-2">
-                                <label for="persentase_kehadiran" class="block text-xs font-semibold text-slate-700">Persentase Kehadiran Kuliah (%) <span class="text-rose-500">*</span></label>
-                                <input id="persentase_kehadiran" name="persentase_kehadiran" type="number" step="0.1" min="0" max="100"
+                                <label for="persentase_prestasi" class="block text-xs font-semibold text-slate-700">Nilai Prestasi Siswa (0 - 100) <span class="text-rose-500">*</span></label>
+                                <input id="persentase_prestasi" name="persentase_prestasi" type="number" step="0.1" min="0" max="100"
                                        class="w-full text-sm rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500 bg-white"
-                                       value="{{ old('persentase_kehadiran', $mahasiswa->persentase_kehadiran) }}" placeholder="Contoh: 95.5" required />
+                                       value="{{ old('persentase_prestasi', $mahasiswa->persentase_prestasi) }}" placeholder="Contoh: 95.5" required />
                                 <p class="text-[11px] text-slate-500 flex items-center gap-1">
                                     <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                     </svg>
-                                    Persentase kehadiran (0 - 100%)
+                                    Skala nilai prestasi (0 - 100)
                                 </p>
-                                <x-input-error :messages="$errors->get('persentase_kehadiran')" class="mt-1" />
+                                <x-input-error :messages="$errors->get('persentase_prestasi')" class="mt-1" />
                             </div>
                         </div>
                     </div>

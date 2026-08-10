@@ -11,28 +11,13 @@
     <div class="p-6 space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             {{-- Judul --}}
-            <div class="md:col-span-2 space-y-1.5">
+            <div class="space-y-1.5">
                 <label for="judul" class="block text-xs font-semibold text-slate-700">Judul Penggunaan Dana <span class="text-rose-500">*</span></label>
                 <input id="judul" name="judul" type="text"
                        class="w-full text-sm rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500 bg-slate-50/50 focus:bg-white"
                        value="{{ old('judul', $penggunaanBeasiswa->judul ?? '') }}"
                        placeholder="Contoh: Pembayaran UKT Semester Genap 2025" required />
                 <x-input-error :messages="$errors->get('judul')" class="mt-1" />
-            </div>
-
-            {{-- Kategori --}}
-            <div class="space-y-1.5">
-                <label for="kategori_penggunaan_id" class="block text-xs font-semibold text-slate-700">Kategori Penggunaan <span class="text-rose-500">*</span></label>
-                <select id="kategori_penggunaan_id" name="kategori_penggunaan_id"
-                        class="w-full text-sm rounded-xl border-slate-200 focus:border-indigo-500 focus:ring-indigo-500 bg-slate-50/50" required>
-                    <option value="">-- Pilih Kategori --</option>
-                    @foreach($kategoriPenggunaans as $kategori)
-                        <option value="{{ $kategori->id }}" @selected(old('kategori_penggunaan_id', $penggunaanBeasiswa->kategori_penggunaan_id ?? '') == $kategori->id)>
-                            {{ $kategori->nama }}
-                        </option>
-                    @endforeach
-                </select>
-                <x-input-error :messages="$errors->get('kategori_penggunaan_id')" class="mt-1" />
             </div>
 
             {{-- Tanggal --}}

@@ -335,7 +335,7 @@
                         <div class="sub-info">{{ $item->mahasiswa->program_studi }}</div>
                     </td>
                     <td>{{ $item->mahasiswa->jenis_beasiswa }}</td>
-                    <td>{{ $item->kategori->nama }}</td>
+                    <td>{{ $item->kategori?->nama ?? '-' }}</td>
                     <td align="center">{{ $item->tanggal->format('d/m/Y') }}</td>
                     <td align="right" class="nominal-text">
                         Rp {{ number_format($item->nominal, 0, ',', '.') }}

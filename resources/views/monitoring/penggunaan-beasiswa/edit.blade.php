@@ -80,7 +80,7 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                     <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-200/80">
                                         <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Kategori</p>
-                                        <p class="mt-1 font-bold text-slate-900 text-sm">{{ $penggunaanBeasiswa->kategori->nama }}</p>
+                                        <p class="mt-1 font-bold text-slate-900 text-sm">{{ $penggunaanBeasiswa->kategori?->nama ?? '-' }}</p>
                                     </div>
                                     <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-200/80">
                                         <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Tanggal Transaksi</p>

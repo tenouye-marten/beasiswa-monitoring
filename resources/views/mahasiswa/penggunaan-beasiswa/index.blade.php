@@ -148,9 +148,11 @@
                                     </td>
                                     <td class="py-4 px-4">
                                         <p class="font-semibold text-slate-900 leading-tight">{{ Str::limit($item->judul, 45) }}</p>
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 mt-1">
-                                            {{ $item->kategori->nama }}
-                                        </span>
+                                        @if($item->kategori)
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 mt-1">
+                                                {{ $item->kategori->nama }}
+                                            </span>
+                                        @endif
                                     </td>
                                     <td class="py-4 px-4 whitespace-nowrap text-right font-bold text-emerald-600 font-mono">
                                         Rp {{ number_format($item->nominal, 0, ',', '.') }}

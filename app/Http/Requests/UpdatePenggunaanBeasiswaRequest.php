@@ -24,7 +24,7 @@ class UpdatePenggunaanBeasiswaRequest extends FormRequest
         'judul' => ['required', 'string', 'max:255'],
 
             'kategori_penggunaan_id' => [
-                'required',
+                'nullable',
                 'exists:kategori_penggunaans,id',
             ],
 
